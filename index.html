@@ -86,50 +86,133 @@
         min-height: 100vh;
         min-height: 100dvh;
         background:
-          radial-gradient(130% 55% at 50% -5%, #fffdf4 0%, rgba(255, 253, 244, 0) 55%),
-          radial-gradient(85% 42% at -5% 105%, rgba(146, 152, 110, .22), rgba(146, 152, 110, 0) 62%),
-          radial-gradient(85% 42% at 105% 105%, rgba(146, 152, 110, .20), rgba(146, 152, 110, 0) 62%),
-          radial-gradient(60% 32% at 108% -5%, rgba(146, 152, 110, .13), rgba(146, 152, 110, 0) 60%),
-          radial-gradient(60% 32% at -8% -5%, rgba(168, 127, 63, .10), rgba(168, 127, 63, 0) 60%),
-          linear-gradient(165deg, #f9f0dc 0%, #f4ead2 48%, #eee0c2 100%);
+          radial-gradient(125% 55% at 50% -5%, #fffdf4 0%, rgba(255, 253, 244, 0) 55%),
+          radial-gradient(46% 30% at 6% 16%, rgba(226, 192, 128, .38), rgba(226, 192, 128, 0) 65%),
+          radial-gradient(46% 30% at 94% 12%, rgba(226, 192, 128, .34), rgba(226, 192, 128, 0) 65%),
+          radial-gradient(40% 48% at -6% 52%, rgba(146, 152, 110, .40), rgba(146, 152, 110, 0) 62%),
+          radial-gradient(40% 48% at 106% 48%, rgba(146, 152, 110, .38), rgba(146, 152, 110, 0) 62%),
+          radial-gradient(58% 34% at 10% 106%, rgba(146, 152, 110, .36), rgba(146, 152, 110, 0) 60%),
+          radial-gradient(58% 34% at 90% 106%, rgba(146, 152, 110, .36), rgba(146, 152, 110, 0) 60%),
+          radial-gradient(42% 26% at 72% 84%, rgba(198, 154, 90, .20), rgba(198, 154, 90, 0) 62%),
+          radial-gradient(36% 22% at 26% 68%, rgba(255, 252, 240, .55), rgba(255, 252, 240, 0) 65%),
+          linear-gradient(165deg, #faf1dd 0%, #f4ead2 48%, #eee0c2 100%);
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 3.4rem 1.25rem calc(2.6rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        padding: clamp(9rem, 23vh, 11.5rem) 1.25rem calc(3.2rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         overflow: hidden;
         text-align: center;
       }
-      /* Moroccan star pattern fading out of the two bottom corners, like the card */
-      .landing::before, .landing::after {
-        content: "";
-        position: absolute; bottom: 0;
-        width: 200px; height: 200px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg opacity='0.85' fill='none' stroke-width='1.4'%3E%3Cpath d='M48 8 L88 48 L48 88 L8 48 Z' stroke='%23a87f3f'/%3E%3Cpath d='M48 24 L72 48 L48 72 L24 48 Z' stroke='%235c6238'/%3E%3Cpath d='M48 36 L51.5 44.5 L60 48 L51.5 51.5 L48 60 L44.5 51.5 L36 48 L44.5 44.5 Z' fill='%23c46a3a' stroke='none'/%3E%3Ccircle cx='48' cy='48' r='2.4' fill='%237a4a21' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
-        background-size: 62px 62px;
-        opacity: .45;
+      /* Watercolour mottling over the washes, so the paper feels painted, not flat */
+      .landing-wash {
+        position: absolute; inset: 0; z-index: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='4' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.60 0 0 0 0 0.50 0 0 0 0 0.33 0 0 0 0.55 0'/%3E%3CfeComposite operator='in' in2='SourceGraphic'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23w)'/%3E%3C/svg%3E");
+        background-size: 800px 800px;
+        opacity: .38;
+        mix-blend-mode: multiply;
         pointer-events: none;
       }
-      .landing::before {
-        inset-inline-start: 0;
-        -webkit-mask-image: radial-gradient(circle at 0% 100%, #000 25%, transparent 72%);
-        mask-image: radial-gradient(circle at 0% 100%, #000 25%, transparent 72%);
+      /* Gold Moroccan tarz lattice filling all four corners, like the card */
+      .orn {
+        position: absolute; z-index: 0;
+        width: min(60vw, 264px); aspect-ratio: 1;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg opacity='0.9' fill='none' stroke-width='1.4'%3E%3Cpath d='M48 8 L88 48 L48 88 L8 48 Z' stroke='%23a87f3f'/%3E%3Cpath d='M48 24 L72 48 L48 72 L24 48 Z' stroke='%235c6238'/%3E%3Cpath d='M48 36 L51.5 44.5 L60 48 L51.5 51.5 L48 60 L44.5 51.5 L36 48 L44.5 44.5 Z' fill='%23c46a3a' stroke='none'/%3E%3Ccircle cx='48' cy='48' r='2.4' fill='%237a4a21' stroke='none'/%3E%3Ccircle cx='48' cy='8' r='1.8' fill='%23a87f3f' stroke='none'/%3E%3Ccircle cx='48' cy='88' r='1.8' fill='%23a87f3f' stroke='none'/%3E%3Ccircle cx='8' cy='48' r='1.8' fill='%23a87f3f' stroke='none'/%3E%3Ccircle cx='88' cy='48' r='1.8' fill='%23a87f3f' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 56px 56px;
+        pointer-events: none;
       }
-      .landing::after {
-        inset-inline-end: 0;
-        -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 25%, transparent 72%);
-        mask-image: radial-gradient(circle at 100% 100%, #000 25%, transparent 72%);
+      .orn svg { position: absolute; width: 76%; height: 76%; }
+      .orn-tl {
+        top: 0; left: 0;
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+        -webkit-mask-image: radial-gradient(circle at 0% 0%, #000 26%, transparent 74%);
+        mask-image: radial-gradient(circle at 0% 0%, #000 26%, transparent 74%);
       }
-      /* Soft white lace drape along the top edge, like the card */
-      .landing-lace {
-        position: absolute; top: 0; left: 0; right: 0; height: 92px;
+      .orn-tl svg { top: -6%; left: -6%; }
+      .orn-tr {
+        top: 0; right: 0;
+        clip-path: polygon(0 0, 100% 0, 100% 100%);
+        -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 26%, transparent 74%);
+        mask-image: radial-gradient(circle at 100% 0%, #000 26%, transparent 74%);
+      }
+      .orn-tr svg { top: -6%; right: -6%; }
+      .orn-bl {
+        bottom: 0; left: 0;
+        clip-path: polygon(0 0, 100% 100%, 0 100%);
+        -webkit-mask-image: radial-gradient(circle at 0% 100%, #000 26%, transparent 74%);
+        mask-image: radial-gradient(circle at 0% 100%, #000 26%, transparent 74%);
+      }
+      .orn-bl svg { bottom: -6%; left: -6%; }
+      .orn-br {
+        bottom: 0; right: 0;
+        clip-path: polygon(100% 0, 100% 100%, 0 100%);
+        -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 26%, transparent 74%);
+        mask-image: radial-gradient(circle at 100% 100%, #000 26%, transparent 74%);
+      }
+      .orn-br svg { bottom: -6%; right: -6%; }
+      /* Slim tarz strips running down both sides */
+      .orn-side {
+        position: absolute; z-index: 0; top: 50%; transform: translateY(-50%);
+        width: min(15vw, 104px); height: min(54%, 460px);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg opacity='0.9' fill='none' stroke-width='1.4'%3E%3Cpath d='M48 8 L88 48 L48 88 L8 48 Z' stroke='%23a87f3f'/%3E%3Cpath d='M48 24 L72 48 L48 72 L24 48 Z' stroke='%235c6238'/%3E%3Cpath d='M48 36 L51.5 44.5 L60 48 L51.5 51.5 L48 60 L44.5 51.5 L36 48 L44.5 44.5 Z' fill='%23c46a3a' stroke='none'/%3E%3Ccircle cx='48' cy='48' r='2.4' fill='%237a4a21' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 46px 46px;
+        opacity: .5;
+        pointer-events: none;
+      }
+      .orn-side-l {
+        left: 0;
+        -webkit-mask-image: radial-gradient(ellipse 100% 50% at 0% 50%, #000 30%, transparent 76%);
+        mask-image: radial-gradient(ellipse 100% 50% at 0% 50%, #000 30%, transparent 76%);
+      }
+      .orn-side-r {
+        right: 0;
+        -webkit-mask-image: radial-gradient(ellipse 100% 50% at 100% 50%, #000 30%, transparent 76%);
+        mask-image: radial-gradient(ellipse 100% 50% at 100% 50%, #000 30%, transparent 76%);
+      }
+      /* Sheer lace falls hanging from the two top corners, like the card's curtains */
+      .landing-fall {
+        position: absolute; top: 0; z-index: 1;
+        width: clamp(88px, 17vw, 158px); height: min(48vh, 350px);
         pointer-events: none;
         background:
-          radial-gradient(circle at 50% 0, rgba(255, 255, 255, .9) 0 24px, rgba(255, 255, 255, 0) 25px) 0 0 / 54px 34px repeat-x,
-          radial-gradient(circle at 50% 0, rgba(255, 255, 255, .55) 0 15px, rgba(255, 255, 255, 0) 16px) 27px 30px / 54px 26px repeat-x,
-          linear-gradient(rgba(255, 255, 255, .65), rgba(255, 255, 255, 0) 78%);
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='1'%3E%3Cpath d='M14 1 L27 14 L14 27 L1 14 Z'/%3E%3Ccircle cx='14' cy='14' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='1.8'/%3E%3Ccircle cx='28' cy='0' r='1.8'/%3E%3Ccircle cx='0' cy='28' r='1.8'/%3E%3Ccircle cx='28' cy='28' r='1.8'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 28px 28px,
+          linear-gradient(rgba(255, 253, 246, .88), rgba(255, 253, 246, .45) 62%, rgba(255, 253, 246, 0));
+      }
+      .landing-fall-l {
+        left: 0;
+        -webkit-mask-image: radial-gradient(130% 105% at 0% 0%, #000 42%, transparent 80%);
+        mask-image: radial-gradient(130% 105% at 0% 0%, #000 42%, transparent 80%);
+      }
+      .landing-fall-r {
+        right: 0;
+        -webkit-mask-image: radial-gradient(130% 105% at 100% 0%, #000 42%, transparent 80%);
+        mask-image: radial-gradient(130% 105% at 100% 0%, #000 42%, transparent 80%);
+      }
+      /* The draped white lace curtain across the top — full swags with a scalloped hem */
+      .landing-drape {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+        height: clamp(150px, 26vh, 215px);
+        pointer-events: none;
+        background:
+          radial-gradient(34% 95% at 16% 0%, rgba(255, 255, 255, .98), rgba(255, 255, 255, 0) 72%),
+          radial-gradient(34% 95% at 50% 0%, rgba(255, 255, 255, .92), rgba(255, 255, 255, 0) 72%),
+          radial-gradient(34% 95% at 84% 0%, rgba(255, 255, 255, .98), rgba(255, 255, 255, 0) 72%),
+          linear-gradient(rgba(255, 253, 246, .96), rgba(255, 253, 246, .78) 52%, rgba(255, 253, 246, 0));
+      }
+      .landing-drape::before {
+        content: ""; position: absolute; inset: 0;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='1'%3E%3Cpath d='M14 1 L27 14 L14 27 L1 14 Z'/%3E%3Ccircle cx='14' cy='14' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='1.8'/%3E%3Ccircle cx='28' cy='0' r='1.8'/%3E%3Ccircle cx='0' cy='28' r='1.8'/%3E%3Ccircle cx='28' cy='28' r='1.8'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 28px 28px;
+        -webkit-mask-image: linear-gradient(#000 40%, transparent 92%);
+        mask-image: linear-gradient(#000 40%, transparent 92%);
+      }
+      .landing-drape::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 44px;
+        background:
+          radial-gradient(circle at 50% 0, rgba(255, 253, 246, .98) 0 24px, rgba(255, 253, 246, 0) 25px) 0 0 / 62px 44px repeat-x,
+          radial-gradient(circle at 50% 0, rgba(255, 253, 246, .8) 0 18px, rgba(255, 253, 246, 0) 19px) 31px -14px / 62px 44px repeat-x;
+        filter: drop-shadow(0 5px 5px rgba(122, 90, 40, .16));
       }
       .landing-inner {
-        position: relative; z-index: 1;
+        position: relative; z-index: 3;
         max-width: 36rem; margin-inline: auto;
         display: flex; flex-direction: column; align-items: center;
       }
@@ -190,6 +273,7 @@
       }
       .explore-btn {
         margin-top: 2.4rem;
+        text-decoration: none;
         display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
         background: var(--accent-deep); color: #fff8ec;
         border: 1px solid rgba(255, 248, 236, .55);
@@ -273,7 +357,7 @@
       }
 
       /* ---------- sections ---------- */
-      section.block { padding: 4rem 0; }
+      section.block { padding: 4rem 0; scroll-margin-top: 4.2rem; }
       .sec-head { text-align: center; max-width: 40rem; margin: 0 auto 2.2rem; }
       .sec-head h2 {
         font-family: "Amiri", serif; font-weight: 700;
@@ -287,31 +371,20 @@
         html { scroll-behavior: auto; }
       }
 
-      /* ---------- category tabs — TIDGHINE style: rectangle, active black / white text ---------- */
-      .cat-tabs {
-        display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem;
-        margin-bottom: 2.4rem;
+      /* ---------- services: three stacked sections on one page ---------- */
+      .svc { margin-top: 3.4rem; }
+      .svc:first-of-type { margin-top: .4rem; }
+      .svc + .svc { border-top: 1px solid var(--line); padding-top: 3.4rem; }
+      .svc-head { text-align: center; max-width: 44rem; margin: 0 auto 2rem; }
+      .svc-head h3 {
+        font-family: "Amiri", serif; font-weight: 700;
+        font-size: clamp(1.65rem, 4.8vw, 2.3rem); margin: 0; color: var(--ink); line-height: 1.4;
       }
-      .cat-tab {
-        background: var(--tab-paper);
-        color: var(--tab-ink);
-        border: 1.5px solid var(--tab-ink);
-        border-radius: 3px;
-        padding: .55rem 1.5rem .45rem;
-        font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.35;
-        cursor: pointer;
-        display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-        transition: background .15s ease, color .15s ease;
-      }
-      .cat-tab .en {
-        color: inherit; opacity: .72;
-        font-size: .95rem; font-weight: 500; line-height: 1.2;
-      }
-      .cat-tab:hover { background: var(--accent-soft); }
-      .cat-tab.active { background: var(--tab-ink); color: #fff; }
-      .cat-tab.active:hover { background: var(--tab-ink); }
+      .svc-head h3 + .en { font-size: clamp(1.2rem, 3.2vw, 1.45rem); color: var(--gold); }
+      .svc-head .svc-lead { margin: .8rem 0 0; font-size: 1.05rem; line-height: 2; color: var(--ink); }
+      .svc-head .svc-lead + .en { font-size: 1.08rem; line-height: 1.55; margin-top: .3rem; }
 
-      /* ---------- category card grid ---------- */
+      /* ---------- service card grid ---------- */
       .cat-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
@@ -406,9 +479,48 @@
     </style>
   </head>
   <body>
-    <!-- ===== PAGE 1 · the welcome card, written as real HTML text in the card's own design ===== -->
-    <section class="landing" id="view-landing">
-      <div class="landing-lace" aria-hidden="true"></div>
+    <!-- ===== the welcome card, written as real HTML text in the card's own design ===== -->
+    <section class="landing" id="top">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="lamsa-petal" d="M100 66 C108 78 108 90 100 99 C92 90 92 78 100 66 Z"/>
+          <g id="lamsa-medallion">
+            <g fill="none" stroke="#a87f3f">
+              <path d="M100 2 L126 74 L198 100 L126 126 L100 198 L74 126 L2 100 L74 74 Z" stroke-width="2.6"/>
+              <rect x="33" y="33" width="134" height="134" stroke-width="1.3"/>
+              <rect x="33" y="33" width="134" height="134" transform="rotate(45 100 100)" stroke-width="1.3"/>
+              <circle cx="100" cy="100" r="37" stroke-width="1.5"/>
+            </g>
+            <g fill="#c39a54">
+              <use href="#lamsa-petal"/>
+              <use href="#lamsa-petal" transform="rotate(45 100 100)"/>
+              <use href="#lamsa-petal" transform="rotate(90 100 100)"/>
+              <use href="#lamsa-petal" transform="rotate(135 100 100)"/>
+              <use href="#lamsa-petal" transform="rotate(180 100 100)"/>
+              <use href="#lamsa-petal" transform="rotate(225 100 100)"/>
+              <use href="#lamsa-petal" transform="rotate(270 100 100)"/>
+              <use href="#lamsa-petal" transform="rotate(315 100 100)"/>
+            </g>
+            <circle cx="100" cy="100" r="5.5" fill="#7a4a21"/>
+            <g fill="#a87f3f">
+              <circle cx="100" cy="10" r="3.2"/>
+              <circle cx="190" cy="100" r="3.2"/>
+              <circle cx="100" cy="190" r="3.2"/>
+              <circle cx="10" cy="100" r="3.2"/>
+            </g>
+          </g>
+        </defs>
+      </svg>
+      <div class="landing-wash" aria-hidden="true"></div>
+      <div class="orn orn-tl" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#lamsa-medallion"/></svg></div>
+      <div class="orn orn-tr" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#lamsa-medallion"/></svg></div>
+      <div class="orn orn-bl" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#lamsa-medallion"/></svg></div>
+      <div class="orn orn-br" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#lamsa-medallion"/></svg></div>
+      <div class="orn-side orn-side-l" aria-hidden="true"></div>
+      <div class="orn-side orn-side-r" aria-hidden="true"></div>
+      <div class="landing-fall landing-fall-l" aria-hidden="true"></div>
+      <div class="landing-fall landing-fall-r" aria-hidden="true"></div>
+      <div class="landing-drape" aria-hidden="true"></div>
       <div class="landing-inner">
         <span class="crown" aria-hidden="true"><svg viewBox="0 0 48 30" fill="currentColor" aria-hidden="true"><circle cx="4" cy="6" r="2.1"/><circle cx="24" cy="2.6" r="2.3"/><circle cx="44" cy="6" r="2.1"/><path d="M3.5 24.5 L1.8 8.5 L13.5 16.5 L24 5 L34.5 16.5 L46.2 8.5 L44.5 24.5 Z"/><rect x="3.5" y="26" width="41" height="2.8" rx="1.4"/></svg></span>
         <h1 class="brand-ar">لمسة</h1>
@@ -419,15 +531,14 @@
         <div class="divider" aria-hidden="true"><i></i></div>
         <p class="close-ar">لمسة واحدة تكفي لتصنع ذكرى العمر.</p>
         <p class="close-en" lang="en">One touch is enough to create a lifetime memory.</p>
-        <button class="explore-btn" id="explore-btn" type="button">
+        <a class="explore-btn" href="#services">
           استكشف
           <span class="en" lang="en">Explore</span>
-        </button>
+        </a>
       </div>
     </section>
 
-    <!-- ===== PAGE 2 · categories: tab row + card grid ===== -->
-    <div id="view-main" hidden>
+    <!-- ===== one page: header, services, closing line & contact ===== -->
       <header class="site">
         <div class="wrap header-in">
           <button class="wordmark" id="home-btn" type="button" aria-label="لمسة — LAMSA EVENTS — العودة إلى الدخلة">
@@ -455,24 +566,16 @@
               <span class="en" lang="en">Our Services</span>
             </div>
 
-            <!-- Category tabs -->
-            <div class="cat-tabs" role="tablist" aria-label="تصنيفات الخدمات">
-              <button class="cat-tab active" type="button" role="tab" aria-selected="true" data-cat="decor" id="tab-decor">
-                ديكور المناسبات والأعراس
-                <span class="en" lang="en">Event &amp; Wedding Decoration</span>
-              </button>
-              <button class="cat-tab" type="button" role="tab" aria-selected="false" data-cat="corners" id="tab-corners">
-                أركان الترحيب والتصوير
-                <span class="en" lang="en">Welcome &amp; Photo Corners</span>
-              </button>
-              <button class="cat-tab" type="button" role="tab" aria-selected="false" data-cat="bridal" id="tab-bridal">
-                إكسسوارات العروس
-                <span class="en" lang="en">Bridal Accessories</span>
-              </button>
+          <!-- Service 1 · Event & wedding decoration -->
+          <section class="svc" id="svc-decor">
+            <div class="svc-head">
+              <div class="sec-flourish" aria-hidden="true"><svg viewBox="0 0 132 24" width="132" height="24" fill="none" aria-hidden="true"><path d="M66 3 L68.6 9.4 L75 12 L68.6 14.6 L66 21 L63.4 14.6 L57 12 L63.4 9.4 Z" fill="#a87f3f"/><circle cx="66" cy="12" r="1.8" fill="#7a4a21"/><path d="M40 6 L46 12 L40 18 L34 12 Z" stroke="#5c6238"/><path d="M92 6 L98 12 L92 18 L86 12 Z" stroke="#5c6238"/><path d="M14 8.5 L17.5 12 L14 15.5 L10.5 12 Z" fill="#c46a3a"/><path d="M118 8.5 L121.5 12 L118 15.5 L114.5 12 Z" fill="#c46a3a"/><path d="M0 12 H6 M126 12 H132" stroke="#a87f3f"/></svg></div>
+              <h3>ديكور المناسبات والأعراس</h3>
+              <span class="en" lang="en">Event &amp; Wedding Decoration</span>
+              <p class="svc-lead">ديكور راقٍ مصمم خصيصاً لمناسبتكم، يجمع بين الألوان الهادئة واللمسات المغربية الأصيلة.</p>
+              <span class="en" lang="en">Elegant decoration designed especially for your occasion, combining calm colours with authentic Moroccan touches.</span>
             </div>
-
-            <!-- Panel 1 · Event & wedding decoration -->
-            <div class="cat-grid" id="panel-decor" role="tabpanel" aria-labelledby="tab-decor">
+            <div class="cat-grid">
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
                   <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M2.5 21h19"/><path d="M12 3v3M9.5 8.5h5"/></svg></span>
@@ -518,9 +621,18 @@
                 </div>
               </article>
             </div>
+          </section>
 
-            <!-- Panel 2 · Welcome & photo corners -->
-            <div class="cat-grid" id="panel-corners" role="tabpanel" aria-labelledby="tab-corners" hidden>
+          <!-- Service 2 · Welcome & photo corners -->
+          <section class="svc" id="svc-corners">
+            <div class="svc-head">
+              <div class="sec-flourish" aria-hidden="true"><svg viewBox="0 0 132 24" width="132" height="24" fill="none" aria-hidden="true"><path d="M66 3 L68.6 9.4 L75 12 L68.6 14.6 L66 21 L63.4 14.6 L57 12 L63.4 9.4 Z" fill="#a87f3f"/><circle cx="66" cy="12" r="1.8" fill="#7a4a21"/><path d="M40 6 L46 12 L40 18 L34 12 Z" stroke="#5c6238"/><path d="M92 6 L98 12 L92 18 L86 12 Z" stroke="#5c6238"/><path d="M14 8.5 L17.5 12 L14 15.5 L10.5 12 Z" fill="#c46a3a"/><path d="M118 8.5 L121.5 12 L118 15.5 L114.5 12 Z" fill="#c46a3a"/><path d="M0 12 H6 M126 12 H132" stroke="#a87f3f"/></svg></div>
+              <h3>أركان الترحيب والتصوير</h3>
+              <span class="en" lang="en">Welcome &amp; Photo Corners</span>
+              <p class="svc-lead">أركان أنيقة لاستقبال ضيوفكم وتوثيق أجمل لحظاتكم بالصور.</p>
+              <span class="en" lang="en">Elegant corners to welcome your guests and capture your most beautiful moments in photos.</span>
+            </div>
+            <div class="cat-grid">
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
                   <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></span>
@@ -566,9 +678,18 @@
                 </div>
               </article>
             </div>
+          </section>
 
-            <!-- Panel 3 · Bridal accessories -->
-            <div class="cat-grid" id="panel-bridal" role="tabpanel" aria-labelledby="tab-bridal" hidden>
+          <!-- Service 3 · Bridal accessories -->
+          <section class="svc" id="svc-bridal">
+            <div class="svc-head">
+              <div class="sec-flourish" aria-hidden="true"><svg viewBox="0 0 132 24" width="132" height="24" fill="none" aria-hidden="true"><path d="M66 3 L68.6 9.4 L75 12 L68.6 14.6 L66 21 L63.4 14.6 L57 12 L63.4 9.4 Z" fill="#a87f3f"/><circle cx="66" cy="12" r="1.8" fill="#7a4a21"/><path d="M40 6 L46 12 L40 18 L34 12 Z" stroke="#5c6238"/><path d="M92 6 L98 12 L92 18 L86 12 Z" stroke="#5c6238"/><path d="M14 8.5 L17.5 12 L14 15.5 L10.5 12 Z" fill="#c46a3a"/><path d="M118 8.5 L121.5 12 L118 15.5 L114.5 12 Z" fill="#c46a3a"/><path d="M0 12 H6 M126 12 H132" stroke="#a87f3f"/></svg></div>
+              <h3>إكسسوارات العروس</h3>
+              <span class="en" lang="en">Bridal Accessories</span>
+              <p class="svc-lead">تيجان وأطقم مختارة بعناية، لتكتمل إطلالة العروس بأناقة لا تُنسى.</p>
+              <span class="en" lang="en">Crowns and sets chosen with care, to complete the bride's look with unforgettable elegance.</span>
+            </div>
+            <div class="cat-grid">
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
                   <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3.5 17.5L2 7l5.2 3.6L12 4.5l4.8 6.1L22 7l-1.5 10.5z"/><path d="M4 20.5h16"/></svg></span>
@@ -614,6 +735,7 @@
                 </div>
               </article>
             </div>
+          </section>
           </div>
         </section>
 
@@ -679,42 +801,13 @@
           <p>Instagram · Facebook — <span dir="ltr">@najblooms</span></p>
         </div>
       </footer>
-    </div>
 
     <script>
       (function () {
-        var landing = document.getElementById('view-landing');
-        var main = document.getElementById('view-main');
-        var exploreBtn = document.getElementById('explore-btn');
         var homeBtn = document.getElementById('home-btn');
-
-        function showMain() {
-          landing.hidden = true;
-          main.hidden = false;
-          window.scrollTo(0, 0);
-        }
-        function showLanding() {
-          main.hidden = true;
-          landing.hidden = false;
-          window.scrollTo(0, 0);
-        }
-        exploreBtn.addEventListener('click', showMain);
-        homeBtn.addEventListener('click', showLanding);
-
-        var tabs = document.querySelectorAll('.cat-tab');
-        function selectCat(cat) {
-          for (var i = 0; i < tabs.length; i++) {
-            var isActive = tabs[i].getAttribute('data-cat') === cat;
-            tabs[i].classList.toggle('active', isActive);
-            tabs[i].setAttribute('aria-selected', isActive ? 'true' : 'false');
-            document.getElementById('panel-' + tabs[i].getAttribute('data-cat')).hidden = !isActive;
-          }
-        }
-        for (var i = 0; i < tabs.length; i++) {
-          tabs[i].addEventListener('click', function () {
-            selectCat(this.getAttribute('data-cat'));
-          });
-        }
+        homeBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       })();
     </script>
   </body>
