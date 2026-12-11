@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="لمسة | LAMSA EVENTS — ديكور المناسبات والأعراس، أركان الترحيب والتصوير، وإكسسوارات العروس، بلمسات مغربية أصيلة. Event & wedding decoration, welcome & photo corners, and bridal accessories with authentic Moroccan touches." />
+    <meta name="description" content="لمسة | LAMSA EVENTS — بوفيات للخطوبة وعقد القران والسبوع والتخرج والحنة، أركان الترحيب والتصوير، إكسسوارات العروس، وتشكيلات، بلمسات مغربية أصيلة. Buffets for engagements, marriage contracts, baby celebrations, graduations and henna nights, welcome & photo corners, bridal accessories, and arrangements with authentic Moroccan touches." />
     <link rel="icon" href="data:," />
-    <title>لمسة | LAMSA EVENTS — ديكور المناسبات والأعراس</title>
+    <title>لمسة | LAMSA EVENTS — بوفيات وأركان ترحيب وإكسسوارات العروس وتشكيلات</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
@@ -79,7 +79,7 @@
       /* ---------- PAGE 1 · the portrait welcome card IS the entrance ---------- */
       /* The card is shown whole (contain, never cropped) on a blurred cover
          copy of itself. Under the card: the «استكشف» button, and under it
-         the category numbers 1 · 2 · 3 — each number opens its own page. */
+         the category numbers 1 · 2 · 3 · 4 — each number opens its own page. */
       .landing {
         display: flex; flex-direction: column;
         min-height: 100vh;
@@ -142,9 +142,9 @@
       /* ---------- category numbers ---------- */
       .cat-numbers {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: .8rem;
-        width: min(680px, 100%);
+        width: min(880px, 100%);
         margin: 0 auto;
       }
       .cat-num {
@@ -180,6 +180,9 @@
       .cat-num[aria-current="page"] .en { color: #e9d9bd; }
       @media (prefers-color-scheme: dark) {
         .cat-num[aria-current="page"] { background: #2b1a0c; border-color: var(--gold); }
+      }
+      @media (max-width: 640px) {
+        .cat-numbers { grid-template-columns: repeat(2, 1fr); width: min(440px, 100%); }
       }
       @media (max-width: 420px) {
         .cat-numbers { gap: .55rem; }
@@ -383,7 +386,7 @@
     </style>
   </head>
   <body>
-    <!-- ===== PAGE 1 · welcome card + «استكشف» + category numbers 1 · 2 · 3 ===== -->
+    <!-- ===== PAGE 1 · welcome card + «استكشف» + category numbers 1 · 2 · 3 · 4 ===== -->
     <section class="landing" id="view-home">
       <h1 class="visually-hidden">لمسة | LAMSA EVENTS — لماذا لمسة؟ لأن الجمال لا يحتاج إلى الكثير، بل يحتاج إلى لمسة واحدة صادقة. لمسة واحدة تكفي لتصنع ذكرى العمر.</h1>
       <div class="landing-stage">
@@ -399,10 +402,10 @@
         <!-- Category numbers. To add a category later: add one .cat-num link
              here (and in each .cat-switch), plus one .cat-page section below. -->
         <nav class="cat-numbers" id="home-numbers" aria-label="التصنيفات">
-          <a class="cat-num" href="#/1" aria-label="التصنيف 1: ديكور المناسبات والأعراس">
+          <a class="cat-num" href="#/1" aria-label="التصنيف 1: بوفيات">
             <span class="num" dir="ltr">1</span>
-            <span class="cat-name">ديكور المناسبات والأعراس</span>
-            <span class="en" lang="en">Event &amp; Wedding Decoration</span>
+            <span class="cat-name">بوفيات</span>
+            <span class="en" lang="en">Buffets</span>
           </a>
           <a class="cat-num" href="#/2" aria-label="التصنيف 2: أركان الترحيب والتصوير">
             <span class="num" dir="ltr">2</span>
@@ -413,6 +416,11 @@
             <span class="num" dir="ltr">3</span>
             <span class="cat-name">إكسسوارات العروس</span>
             <span class="en" lang="en">Bridal Accessories</span>
+          </a>
+          <a class="cat-num" href="#/4" aria-label="التصنيف 4: تشكيلات">
+            <span class="num" dir="ltr">4</span>
+            <span class="cat-name">تشكيلات</span>
+            <span class="en" lang="en">Arrangements</span>
           </a>
         </nav>
       </div>
@@ -435,8 +443,8 @@
       </header>
 
       <main>
-        <!-- ===== Category 1 · Event & wedding decoration ===== -->
-        <section class="cat-page" id="cat-1" data-title="ديكور المناسبات والأعراس" hidden>
+        <!-- ===== Category 1 · Buffets ===== -->
+        <section class="cat-page" id="cat-1" data-title="بوفيات" hidden>
           <div class="wrap">
             <div class="back-row">
               <a class="back-link" href="#/">→ الرجوع إلى الصفحة الأولى <span class="en" lang="en">Back to the first page</span></a>
@@ -444,22 +452,22 @@
             <div class="cat-head">
               <div class="sec-flourish" aria-hidden="true"><svg viewBox="0 0 132 24" width="132" height="24" fill="none" aria-hidden="true"><path d="M66 3 L68.6 9.4 L75 12 L68.6 14.6 L66 21 L63.4 14.6 L57 12 L63.4 9.4 Z" fill="#a87f3f"/><circle cx="66" cy="12" r="1.8" fill="#7a4a21"/><path d="M40 6 L46 12 L40 18 L34 12 Z" stroke="#5c6238"/><path d="M92 6 L98 12 L92 18 L86 12 Z" stroke="#5c6238"/><path d="M14 8.5 L17.5 12 L14 15.5 L10.5 12 Z" fill="#c46a3a"/><path d="M118 8.5 L121.5 12 L118 15.5 L114.5 12 Z" fill="#c46a3a"/><path d="M0 12 H6 M126 12 H132" stroke="#a87f3f"/></svg></div>
               <p class="cat-kicker" dir="ltr">1</p>
-              <h2 tabindex="-1">ديكور المناسبات والأعراس</h2>
-              <span class="en" lang="en">Event &amp; Wedding Decoration</span>
-              <p class="cat-lead">ديكور راقٍ مصمم خصيصاً لمناسبتكم، يجمع بين الألوان الهادئة واللمسات المغربية الأصيلة.</p>
-              <span class="en" lang="en">Elegant decoration designed especially for your occasion, combining calm colours with authentic Moroccan touches.</span>
+              <h2 tabindex="-1">بوفيات</h2>
+              <span class="en" lang="en">Buffets</span>
+              <p class="cat-lead">بوفيات أنيقة لمناسباتكم: الخطوبة، عقد القران، السبوع، التخرج، والحنة، بلمسات راقية تليق بضيوفكم.</p>
+              <span class="en" lang="en">Elegant buffets for your occasions: engagements, marriage contracts, baby celebrations, graduations, and henna nights — with refined touches worthy of your guests.</span>
             </div>
             <div class="item-grid">
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
-                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M2.5 21h19"/><path d="M12 3v3M9.5 8.5h5"/></svg></span>
+                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M2.5 20h19"/><path d="M12 9V7.2"/><circle cx="12" cy="5.6" r="1.2"/></svg></span>
                 </div>
                 <div class="g-price"><span class="price-pill">1000 درهم<span class="en" lang="en">1000 DH</span></span></div>
                 <div class="g-body">
-                  <h3>ديكور مخصص على حسب ذوقك</h3>
-                  <span class="en" lang="en">Custom-made decoration, tailored to your taste</span>
-                  <p>تصاميم راقية ومخصصة على حسب ذوقك، لاستقبال يليق بكم.</p>
-                  <span class="en" lang="en">Elegant, custom-made designs tailored to your taste — for a welcome worthy of you.</span>
+                  <h3>بوفيه الخطوبة وعقد القران</h3>
+                  <span class="en" lang="en">Engagement &amp; marriage contract buffet</span>
+                  <p>بوفيه راقٍ لحفلات الخطوبة وعقد القران، بتقديم أنيق يليق بضيوفكم.</p>
+                  <span class="en" lang="en">An elegant buffet for engagement and marriage contract celebrations, beautifully presented for your guests.</span>
                 </div>
               </article>
               <article class="g-card">
@@ -468,10 +476,10 @@
                 </div>
                 <div class="g-price"><span class="price-pill">1000 درهم<span class="en" lang="en">1000 DH</span></span></div>
                 <div class="g-body">
-                  <h3>ألوان هادئة</h3>
-                  <span class="en" lang="en">Calm colours</span>
-                  <p>ديكور بألوان هادئة وراقية تناسب ذوقكم.</p>
-                  <span class="en" lang="en">Decoration in calm, elegant colours that suit your taste.</span>
+                  <h3>بوفيه السبوع والتخرج</h3>
+                  <span class="en" lang="en">Baby celebration &amp; graduation buffet</span>
+                  <p>بوفيه مبهج لحفلات السبوع والتخرج، بألوان هادئة ولمسات تليق بفرحتكم.</p>
+                  <span class="en" lang="en">A joyful buffet for baby celebrations and graduations, in calm colours with touches worthy of your celebration.</span>
                 </div>
               </article>
               <article class="g-card">
@@ -480,16 +488,13 @@
                 </div>
                 <div class="g-price"><span class="price-pill">1000 درهم<span class="en" lang="en">1000 DH</span></span></div>
                 <div class="g-body">
-                  <h3>لمسات مغربية أصيلة</h3>
-                  <span class="en" lang="en">Authentic Moroccan touches</span>
-                  <p>لمسات مغربية أصيلة حاضرة في تفاصيل الديكور، وإحساس يبقى في القلب وفي الصور.</p>
-                  <span class="en" lang="en">Authentic Moroccan touches in every detail — a feeling that stays in the heart and in the photos.</span>
+                  <h3>بوفيه الحنة</h3>
+                  <span class="en" lang="en">Henna night buffet</span>
+                  <p>بوفيه بلمسات مغربية أصيلة يليق بليلة الحنة، وإحساس يبقى في القلب وفي الصور.</p>
+                  <span class="en" lang="en">A buffet with authentic Moroccan touches, worthy of the henna night — a feeling that stays in the heart and in the photos.</span>
                 </div>
               </article>
             </div>
-            <!-- WhatsApp is the only messaging channel. The number is still to be
-                 added: when it arrives, turn this button into a link to
-                 https://wa.me/<number>. No placeholder number meanwhile. -->
             <div class="wa-wrap">
               <span class="wa-btn">
                 <span class="wa-line">
@@ -502,10 +507,10 @@
             <div class="cat-switch">
               <p class="choose-label">تصنيفات أخرى<span class="en" lang="en">Other categories</span></p>
               <nav class="cat-numbers" aria-label="التصنيفات">
-                <a class="cat-num" href="#/1" aria-current="page" aria-label="التصنيف 1: ديكور المناسبات والأعراس">
+                <a class="cat-num" href="#/1" aria-current="page" aria-label="التصنيف 1: بوفيات">
                   <span class="num" dir="ltr">1</span>
-                  <span class="cat-name">ديكور المناسبات والأعراس</span>
-                  <span class="en" lang="en">Event &amp; Wedding Decoration</span>
+                  <span class="cat-name">بوفيات</span>
+                  <span class="en" lang="en">Buffets</span>
                 </a>
                 <a class="cat-num" href="#/2" aria-label="التصنيف 2: أركان الترحيب والتصوير">
                   <span class="num" dir="ltr">2</span>
@@ -516,6 +521,11 @@
                   <span class="num" dir="ltr">3</span>
                   <span class="cat-name">إكسسوارات العروس</span>
                   <span class="en" lang="en">Bridal Accessories</span>
+                </a>
+                <a class="cat-num" href="#/4" aria-label="التصنيف 4: تشكيلات">
+                  <span class="num" dir="ltr">4</span>
+                  <span class="cat-name">تشكيلات</span>
+                  <span class="en" lang="en">Arrangements</span>
                 </a>
               </nav>
             </div>
@@ -586,10 +596,10 @@
             <div class="cat-switch">
               <p class="choose-label">تصنيفات أخرى<span class="en" lang="en">Other categories</span></p>
               <nav class="cat-numbers" aria-label="التصنيفات">
-                <a class="cat-num" href="#/1" aria-label="التصنيف 1: ديكور المناسبات والأعراس">
+                <a class="cat-num" href="#/1" aria-label="التصنيف 1: بوفيات">
                   <span class="num" dir="ltr">1</span>
-                  <span class="cat-name">ديكور المناسبات والأعراس</span>
-                  <span class="en" lang="en">Event &amp; Wedding Decoration</span>
+                  <span class="cat-name">بوفيات</span>
+                  <span class="en" lang="en">Buffets</span>
                 </a>
                 <a class="cat-num" href="#/2" aria-current="page" aria-label="التصنيف 2: أركان الترحيب والتصوير">
                   <span class="num" dir="ltr">2</span>
@@ -600,6 +610,11 @@
                   <span class="num" dir="ltr">3</span>
                   <span class="cat-name">إكسسوارات العروس</span>
                   <span class="en" lang="en">Bridal Accessories</span>
+                </a>
+                <a class="cat-num" href="#/4" aria-label="التصنيف 4: تشكيلات">
+                  <span class="num" dir="ltr">4</span>
+                  <span class="cat-name">تشكيلات</span>
+                  <span class="en" lang="en">Arrangements</span>
                 </a>
               </nav>
             </div>
@@ -670,10 +685,10 @@
             <div class="cat-switch">
               <p class="choose-label">تصنيفات أخرى<span class="en" lang="en">Other categories</span></p>
               <nav class="cat-numbers" aria-label="التصنيفات">
-                <a class="cat-num" href="#/1" aria-label="التصنيف 1: ديكور المناسبات والأعراس">
+                <a class="cat-num" href="#/1" aria-label="التصنيف 1: بوفيات">
                   <span class="num" dir="ltr">1</span>
-                  <span class="cat-name">ديكور المناسبات والأعراس</span>
-                  <span class="en" lang="en">Event &amp; Wedding Decoration</span>
+                  <span class="cat-name">بوفيات</span>
+                  <span class="en" lang="en">Buffets</span>
                 </a>
                 <a class="cat-num" href="#/2" aria-label="التصنيف 2: أركان الترحيب والتصوير">
                   <span class="num" dir="ltr">2</span>
@@ -684,6 +699,100 @@
                   <span class="num" dir="ltr">3</span>
                   <span class="cat-name">إكسسوارات العروس</span>
                   <span class="en" lang="en">Bridal Accessories</span>
+                </a>
+                <a class="cat-num" href="#/4" aria-label="التصنيف 4: تشكيلات">
+                  <span class="num" dir="ltr">4</span>
+                  <span class="cat-name">تشكيلات</span>
+                  <span class="en" lang="en">Arrangements</span>
+                </a>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Category 4 · Arrangements ===== -->
+        <section class="cat-page" id="cat-4" data-title="تشكيلات" hidden>
+          <div class="wrap">
+            <div class="back-row">
+              <a class="back-link" href="#/">→ الرجوع إلى الصفحة الأولى <span class="en" lang="en">Back to the first page</span></a>
+            </div>
+            <div class="cat-head">
+              <div class="sec-flourish" aria-hidden="true"><svg viewBox="0 0 132 24" width="132" height="24" fill="none" aria-hidden="true"><path d="M66 3 L68.6 9.4 L75 12 L68.6 14.6 L66 21 L63.4 14.6 L57 12 L63.4 9.4 Z" fill="#a87f3f"/><circle cx="66" cy="12" r="1.8" fill="#7a4a21"/><path d="M40 6 L46 12 L40 18 L34 12 Z" stroke="#5c6238"/><path d="M92 6 L98 12 L92 18 L86 12 Z" stroke="#5c6238"/><path d="M14 8.5 L17.5 12 L14 15.5 L10.5 12 Z" fill="#c46a3a"/><path d="M118 8.5 L121.5 12 L118 15.5 L114.5 12 Z" fill="#c46a3a"/><path d="M0 12 H6 M126 12 H132" stroke="#a87f3f"/></svg></div>
+              <p class="cat-kicker" dir="ltr">4</p>
+              <h2 tabindex="-1">تشكيلات</h2>
+              <span class="en" lang="en">Arrangements</span>
+              <p class="cat-lead">تشكيلات مختارة بعناية ومصممة على حسب ذوقكم، لتكتمل بها أجواء مناسبتكم.</p>
+              <span class="en" lang="en">Arrangements chosen with care and designed to your taste, to complete the atmosphere of your occasion.</span>
+            </div>
+            <div class="item-grid">
+              <article class="g-card">
+                <div class="g-media" aria-hidden="true">
+                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7.5" cy="7" r="2.3"/><circle cx="16.5" cy="7" r="2.3"/><circle cx="12" cy="4.3" r="2.3"/><path d="M8.5 9 10.5 13M15.5 9 13.5 13M12 6.6V13"/><path d="M9 13h6l-.7 8H9.7z"/></svg></span>
+                </div>
+                <div class="g-price"><span class="price-pill">1000 درهم<span class="en" lang="en">1000 DH</span></span></div>
+                <div class="g-body">
+                  <h3>تشكيلة مخصصة على حسب ذوقك</h3>
+                  <span class="en" lang="en">An arrangement tailored to your taste</span>
+                  <p>تشكيلات راقية ومخصصة على حسب ذوقك، لاستقبال يليق بكم.</p>
+                  <span class="en" lang="en">Elegant arrangements tailored to your taste — for a welcome worthy of you.</span>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-media" aria-hidden="true">
+                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
+                </div>
+                <div class="g-price"><span class="price-pill">1000 درهم<span class="en" lang="en">1000 DH</span></span></div>
+                <div class="g-body">
+                  <h3>ألوان هادئة</h3>
+                  <span class="en" lang="en">Calm colours</span>
+                  <p>تشكيلات بألوان هادئة وراقية تناسب ذوقكم.</p>
+                  <span class="en" lang="en">Arrangements in calm, elegant colours that suit your taste.</span>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-media" aria-hidden="true">
+                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
+                </div>
+                <div class="g-price"><span class="price-pill">1000 درهم<span class="en" lang="en">1000 DH</span></span></div>
+                <div class="g-body">
+                  <h3>لمسات مغربية أصيلة</h3>
+                  <span class="en" lang="en">Authentic Moroccan touches</span>
+                  <p>لمسات مغربية أصيلة حاضرة في تفاصيل التشكيلة، وإحساس يبقى في القلب وفي الصور.</p>
+                  <span class="en" lang="en">Authentic Moroccan touches in every detail of the arrangement — a feeling that stays in the heart and in the photos.</span>
+                </div>
+              </article>
+            </div>
+            <div class="wa-wrap">
+              <span class="wa-btn">
+                <span class="wa-line">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1.2 4.3c.8 1.4 1.2 3 1.2 4.7z"/><path d="M8.8 10.2c.3 2.3 3.7 5.7 6 6l1.7-1.7 2.8 1.4c-.3 1.7-1 2.1-2.6 1.9C10.6 17.1 6.9 13.4 6.2 7.3 6 5.7 6.4 5 8.1 4.7l1.4 2.8z" opacity=".7"/></svg>
+                  تواصل عبر واتساب
+                </span>
+                <span class="en" lang="en">Chat on WhatsApp</span>
+              </span>
+            </div>
+            <div class="cat-switch">
+              <p class="choose-label">تصنيفات أخرى<span class="en" lang="en">Other categories</span></p>
+              <nav class="cat-numbers" aria-label="التصنيفات">
+                <a class="cat-num" href="#/1" aria-label="التصنيف 1: بوفيات">
+                  <span class="num" dir="ltr">1</span>
+                  <span class="cat-name">بوفيات</span>
+                  <span class="en" lang="en">Buffets</span>
+                </a>
+                <a class="cat-num" href="#/2" aria-label="التصنيف 2: أركان الترحيب والتصوير">
+                  <span class="num" dir="ltr">2</span>
+                  <span class="cat-name">أركان الترحيب والتصوير</span>
+                  <span class="en" lang="en">Welcome &amp; Photo Corners</span>
+                </a>
+                <a class="cat-num" href="#/3" aria-label="التصنيف 3: إكسسوارات العروس">
+                  <span class="num" dir="ltr">3</span>
+                  <span class="cat-name">إكسسوارات العروس</span>
+                  <span class="en" lang="en">Bridal Accessories</span>
+                </a>
+                <a class="cat-num" href="#/4" aria-current="page" aria-label="التصنيف 4: تشكيلات">
+                  <span class="num" dir="ltr">4</span>
+                  <span class="cat-name">تشكيلات</span>
+                  <span class="en" lang="en">Arrangements</span>
                 </a>
               </nav>
             </div>
