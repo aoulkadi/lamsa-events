@@ -26,8 +26,6 @@
         --gold: #a87f3f;
         --olive: #5c6238;
         --line: #e0cda6;
-        --tab-ink: #141210;
-        --tab-paper: #fffdf8;
         --shadow: 0 18px 40px rgba(58, 42, 28, .16);
         --radius: 20px;
       }
@@ -57,7 +55,6 @@
         line-height: 1.7;
         overflow-x: hidden;
       }
-      .closing, .contact { background-color: var(--bg-soft); }
       img { max-width: 100%; display: block; }
       a { color: var(--accent-deep); }
       .wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
@@ -80,14 +77,17 @@
       }
 
       /* ---------- PAGE 1 · the portrait welcome card IS the entrance ---------- */
-      /* The card fills the entrance as a background in portrait, shown whole with
-         contain so no letter is ever cropped. A blurred cover copy of the same
-         card sits behind it, so the bands contain leaves stay filled. */
+      /* The card is shown whole (contain, never cropped) on a blurred cover
+         copy of itself. Under the card: the «استكشف» button, and under it
+         the category numbers 1 · 2 · 3 — each number opens its own page. */
       .landing {
-        position: relative;
+        display: flex; flex-direction: column;
         min-height: 100vh;
         min-height: 100dvh;
         background-color: #f3ead6;
+      }
+      .landing-stage {
+        position: relative; flex: 1 1 auto; min-height: 0;
         overflow: hidden;
       }
       .landing-fill {
@@ -107,10 +107,12 @@
         background-repeat: no-repeat;
         pointer-events: none;
       }
-      .landing-cta {
-        position: absolute; z-index: 2;
-        left: 50%; transform: translateX(-50%);
-        bottom: calc(1.3rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      .landing-controls {
+        position: relative; z-index: 2;
+        background: var(--bg);
+        border-top: 1px solid var(--line);
+        text-align: center;
+        padding: .85rem 1.25rem calc(.95rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       .explore-btn {
         text-decoration: none;
@@ -118,20 +120,87 @@
         background: var(--accent-deep); color: #fff8ec;
         border: 1px solid rgba(255, 248, 236, .55);
         border-radius: 999px;
-        padding: .8rem 3.2rem .7rem;
-        font: inherit; font-weight: 700; font-size: 1.2rem; line-height: 1.3;
+        padding: .55rem 3.2rem .45rem;
+        font: inherit; font-weight: 700; font-size: 1.12rem; line-height: 1.3;
         cursor: pointer;
-        box-shadow: 0 16px 34px rgba(30, 18, 8, .4);
+        box-shadow: 0 16px 34px rgba(30, 18, 8, .35);
         transition: transform .15s ease, background .15s ease;
       }
-      .explore-btn .en { color: #e9d9bd; font-size: 1.1rem; line-height: 1.2; }
+      .explore-btn .en { color: #e9d9bd; font-size: 1.02rem; line-height: 1.2; }
       .explore-btn:hover { background: #3c2110; transform: translateY(-2px); }
       @media (prefers-color-scheme: dark) {
-        .explore-btn { background: #2b1a0c; }
+        .explore-btn { background: #2b1a0c; color: #fff8ec; }
         .explore-btn:hover { background: #1e1208; }
       }
+      .choose-label {
+        margin: .75rem 0 .45rem;
+        font-family: "Amiri", serif; font-weight: 700;
+        font-size: 1.08rem; color: var(--ink); line-height: 1.35;
+      }
+      .choose-label .en { font-size: .98rem; line-height: 1.3; color: var(--gold); }
 
-      /* ---------- header ---------- */
+      /* ---------- category numbers ---------- */
+      .cat-numbers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: .8rem;
+        width: min(680px, 100%);
+        margin: 0 auto;
+      }
+      .cat-num {
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+        gap: .15rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: .6rem .4rem .55rem;
+        text-decoration: none; color: var(--ink);
+        box-shadow: 0 10px 24px rgba(58, 42, 28, .08);
+        transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+      }
+      .cat-num:hover, .cat-num:focus-visible {
+        transform: translateY(-2px);
+        border-color: var(--gold);
+        box-shadow: 0 14px 30px rgba(58, 42, 28, .14);
+      }
+      .cat-num .num {
+        font-family: "Marcellus", serif;
+        font-size: 1.75rem; line-height: 1.1; color: var(--accent-deep);
+      }
+      .cat-num .cat-name {
+        font-family: "Amiri", serif; font-weight: 700;
+        font-size: .94rem; line-height: 1.4; color: var(--ink);
+      }
+      .cat-num .en { font-size: .86rem; line-height: 1.25; color: var(--gold); }
+      .cat-num[aria-current="page"] {
+        background: var(--accent-deep); border-color: var(--accent-deep);
+      }
+      .cat-num[aria-current="page"] .num,
+      .cat-num[aria-current="page"] .cat-name { color: #fff8ec; }
+      .cat-num[aria-current="page"] .en { color: #e9d9bd; }
+      @media (prefers-color-scheme: dark) {
+        .cat-num[aria-current="page"] { background: #2b1a0c; border-color: var(--gold); }
+      }
+      @media (max-width: 420px) {
+        .cat-numbers { gap: .55rem; }
+        .cat-num { padding: .5rem .3rem .45rem; border-radius: 13px; }
+        .cat-num .num { font-size: 1.55rem; }
+        .cat-num .cat-name { font-size: .88rem; }
+        .cat-num .en { font-size: .8rem; }
+      }
+      /* «استكشف» draws the eye to the numbers under it */
+      @keyframes numPulse {
+        0% { box-shadow: 0 0 0 0 rgba(168, 127, 63, .55); }
+        100% { box-shadow: 0 0 0 14px rgba(168, 127, 63, 0); }
+      }
+      .cat-numbers.pulse .cat-num { animation: numPulse .7s ease-out 2; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .cat-numbers.pulse .cat-num { animation: none; }
+        .explore-btn, .cat-num { transition: none; }
+      }
+
+      /* ---------- header (category pages) ---------- */
       header.site {
         position: sticky; top: 0; z-index: 50;
         background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -153,14 +222,7 @@
         font-family: "Marcellus", serif; font-size: .78rem;
         letter-spacing: .32em; color: var(--gold);
       }
-      nav.main { display: flex; gap: .25rem; margin-inline-start: auto; }
-      nav.main a {
-        color: var(--ink); text-decoration: none; font-weight: 500;
-        padding: .45rem .8rem; border-radius: 999px; font-size: .95rem;
-        display: inline-flex; align-items: center; min-height: 2.25rem;
-      }
-      nav.main a:hover { background: var(--bg-soft); color: var(--accent-deep); }
-      .header-actions { display: flex; align-items: center; gap: .5rem; }
+      .header-actions { display: flex; align-items: center; gap: .5rem; margin-inline-start: auto; }
       .icon-link {
         display: inline-flex; align-items: center; justify-content: center;
         width: 2.5rem; height: 2.5rem; border-radius: 50%;
@@ -168,9 +230,7 @@
       }
       .icon-link svg { width: 1.15rem; height: 1.15rem; }
       @media (max-width: 760px) {
-        nav.main { display: none; }
         .wordmark .wm-ar { font-size: 1.6rem; }
-        .header-in { justify-content: space-between; }
       }
 
       /* ---------- buttons ---------- */
@@ -182,9 +242,6 @@
         transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
       }
       .btn .en { font-size: 1rem; font-weight: 500; line-height: 1.25; }
-      .btn-accent { background: var(--accent); color: #fff; box-shadow: var(--shadow); }
-      .btn-accent .en { color: #f3e3c2; }
-      .btn-accent:hover { background: var(--accent-deep); transform: translateY(-1px); }
 
       .tarz-band {
         height: 32px;
@@ -196,38 +253,38 @@
         border-block: 1px solid var(--line);
       }
 
-      /* ---------- sections ---------- */
-      section.block { padding: 4rem 0; scroll-margin-top: 4.2rem; }
-      .sec-head { text-align: center; max-width: 40rem; margin: 0 auto 2.2rem; }
-      .sec-head h2 {
-        font-family: "Amiri", serif; font-weight: 700;
-        font-size: clamp(2rem, 5.5vw, 2.9rem); margin: 0; color: var(--ink); line-height: 1.3;
+      /* ---------- category page ---------- */
+      .cat-page { padding: 1.6rem 0 3.6rem; }
+      .back-row { margin-bottom: 1.4rem; }
+      .back-link {
+        display: inline-flex; flex-direction: column; align-items: flex-start;
+        color: var(--accent-deep); text-decoration: none; font-weight: 700;
+        padding: .4rem 1rem .35rem; border: 1px solid var(--line); border-radius: 18px;
+        background: var(--surface); font-size: .98rem; line-height: 1.4;
       }
-      .sec-head .en { font-size: clamp(1.3rem, 3.4vw, 1.6rem); color: var(--gold); }
+      .back-link:hover { border-color: var(--gold); }
+      .back-link .en { font-size: .95rem; line-height: 1.3; color: var(--gold); }
+      .cat-head { text-align: center; max-width: 44rem; margin: 0 auto 2.2rem; }
+      .cat-head .cat-kicker {
+        font-family: "Marcellus", serif; color: var(--gold);
+        font-size: 1rem; letter-spacing: .18em; margin: 0 0 .2rem;
+      }
+      .cat-head h2 {
+        font-family: "Amiri", serif; font-weight: 700;
+        font-size: clamp(2rem, 5.5vw, 2.9rem); margin: 0; color: var(--ink); line-height: 1.35;
+      }
+      .cat-head h2:focus { outline: none; }
+      .cat-head h2 + .en { font-size: clamp(1.3rem, 3.4vw, 1.6rem); color: var(--gold); }
+      .cat-head .cat-lead { margin: .9rem 0 0; font-size: 1.05rem; line-height: 2; color: var(--ink); }
+      .cat-head .cat-lead + .en { font-size: 1.08rem; line-height: 1.55; margin-top: .3rem; }
       .sec-flourish { margin-bottom: .6rem; line-height: 0; }
       .sec-flourish svg { display: inline-block; }
       @media (prefers-color-scheme: dark) { .sec-flourish svg [stroke="#5c6238"] { stroke: #a9b078; } }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-      }
 
-      /* ---------- services: three stacked sections on one page ---------- */
-      .svc { margin-top: 3.4rem; }
-      .svc:first-of-type { margin-top: .4rem; }
-      .svc + .svc { border-top: 1px solid var(--line); padding-top: 3.4rem; }
-      .svc-head { text-align: center; max-width: 44rem; margin: 0 auto 2rem; }
-      .svc-head h3 {
-        font-family: "Amiri", serif; font-weight: 700;
-        font-size: clamp(1.65rem, 4.8vw, 2.3rem); margin: 0; color: var(--ink); line-height: 1.4;
-      }
-      .svc-head h3 + .en { font-size: clamp(1.2rem, 3.2vw, 1.45rem); color: var(--gold); }
-      .svc-head .svc-lead { margin: .8rem 0 0; font-size: 1.05rem; line-height: 2; color: var(--ink); }
-      .svc-head .svc-lead + .en { font-size: 1.08rem; line-height: 1.55; margin-top: .3rem; }
-
-      /* ---------- service card grid ---------- */
-      .cat-grid {
+      /* ---------- items ---------- */
+      .item-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
         gap: 1.3rem;
       }
       .g-card {
@@ -238,8 +295,9 @@
         box-shadow: 0 10px 24px rgba(58, 42, 28, .08);
         display: flex; flex-direction: column;
       }
+      /* photo placeholder — real photos replace this patterned area later */
       .g-card .g-media {
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 4 / 3;
         background-color: color-mix(in srgb, var(--surface) 88%, transparent);
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg opacity='0.35' fill='none' stroke-width='1.4'%3E%3Cpath d='M48 8 L88 48 L48 88 L8 48 Z' stroke='%23a87f3f'/%3E%3Cpath d='M48 24 L72 48 L48 72 L24 48 Z' stroke='%235c6238'/%3E%3Cpath d='M48 36 L51.5 44.5 L60 48 L51.5 51.5 L48 60 L44.5 51.5 L36 48 L44.5 44.5 Z' fill='%23c46a3a' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
         background-size: 56px 56px;
@@ -247,20 +305,56 @@
         border-bottom: 1px solid var(--line);
       }
       .g-card .g-media .g-ic { color: var(--accent); line-height: 0; }
-      .g-card .g-media .g-ic svg { width: 3rem; height: 3rem; }
-      .g-card .g-media .g-diamond { color: var(--gold); line-height: 0; }
-      .g-card .g-media .g-diamond svg { width: 2rem; height: 2rem; }
-      .g-card .g-body { padding: 1.1rem 1.2rem 1.3rem; text-align: center; }
+      .g-card .g-media .g-ic svg { width: 3.4rem; height: 3.4rem; }
+      .g-card .g-body {
+        padding: 1.1rem 1.2rem 1.3rem; text-align: center;
+        display: flex; flex-direction: column; flex: 1;
+      }
       .g-card h3 {
         font-family: "Amiri", serif; font-weight: 700;
-        font-size: 1.3rem; margin: 0; color: var(--ink); line-height: 1.5;
+        font-size: 1.35rem; margin: 0; color: var(--ink); line-height: 1.5;
       }
       .g-card h3 + .en { font-size: 1.08rem; color: var(--gold); margin-bottom: .55rem; }
       .g-card .g-body p { font-size: .99rem; line-height: 1.9; color: var(--ink); margin: 0; }
       .g-card .g-body p + .en { font-size: 1.05rem; line-height: 1.5; margin-top: .3rem; }
+      .g-price {
+        margin-top: auto; padding-top: 1rem;
+      }
+      .g-price .price-pill {
+        display: inline-flex; flex-direction: column; align-items: center;
+        background: var(--bg-soft); border: 1px solid var(--line);
+        border-radius: 999px; padding: .35rem 1.4rem .3rem;
+        font-weight: 700; color: var(--accent-deep); font-size: 1.02rem; line-height: 1.4;
+      }
+      .g-price .price-pill .en { font-size: .95rem; color: var(--gold); line-height: 1.25; }
+
+      /* ---------- big WhatsApp button ---------- */
+      .wa-wrap { text-align: center; margin-top: 2.4rem; }
+      .wa-btn {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        width: min(560px, 100%); margin-inline: auto;
+        background: var(--accent-deep); color: #fff8ec;
+        border: 1px solid rgba(255, 248, 236, .4);
+        border-radius: 999px;
+        padding: .95rem 2rem .85rem;
+        font-weight: 700; font-size: 1.3rem; line-height: 1.35;
+        text-decoration: none;
+        box-shadow: 0 16px 34px rgba(30, 18, 8, .3);
+      }
+      .wa-btn .wa-line { display: inline-flex; align-items: center; gap: .6rem; }
+      .wa-btn svg { width: 1.5rem; height: 1.5rem; flex: none; }
+      .wa-btn .en { color: #e9d9bd; font-size: 1.12rem; line-height: 1.25; }
+      @media (prefers-color-scheme: dark) {
+        .wa-btn { background: #2b1a0c; }
+      }
+      .cat-switch { margin-top: 2.6rem; text-align: center; }
+      .cat-switch .choose-label { margin-top: 0; }
 
       /* ---------- closing line ---------- */
-      .closing { border-block: 1px solid var(--line); padding: 3.4rem 0; text-align: center; }
+      .closing {
+        background-color: var(--bg-soft);
+        border-block: 1px solid var(--line); padding: 3.2rem 0; text-align: center;
+      }
       .closing .close-ar {
         font-family: "Amiri", serif;
         font-size: clamp(1.3rem, 3.6vw, 1.8rem); line-height: 2;
@@ -273,29 +367,6 @@
         font-size: clamp(1.45rem, 4vw, 2rem);
       }
       .closing .touch-line + .en { color: var(--accent); }
-
-      /* ---------- contact ---------- */
-      .contact { border-block: 1px solid var(--line); }
-      .contact-in { max-width: 40rem; margin-inline: auto; text-align: center; }
-      .contact-in h2 { font-family: "Amiri", serif; font-size: clamp(1.7rem, 4.4vw, 2.3rem); margin: 0; line-height: 1.4; }
-      .contact-in h2 + .en { font-size: 1.35rem; color: var(--gold); }
-      .contact-in .lead { color: var(--ink); margin: 1.1rem 0 0; }
-      .contact-in .lead + .en { font-size: 1.15rem; line-height: 1.55; margin: .3rem 0 1.8rem; }
-      .contact-rows { display: grid; gap: .8rem; text-align: start; }
-      .contact-row {
-        display: flex; align-items: center; gap: .9rem;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-        padding: .8rem 1rem; text-decoration: none; color: var(--ink);
-      }
-      .contact-row .ic {
-        width: 2.6rem; height: 2.6rem; border-radius: 50%; flex: none;
-        display: inline-flex; align-items: center; justify-content: center;
-        background: var(--bg-soft); color: var(--accent-deep);
-      }
-      .contact-row .ic svg { width: 1.25rem; height: 1.25rem; }
-      .contact-row b { display: block; font-size: .98rem; line-height: 1.45; }
-      .contact-row small { color: var(--ink-soft); display: block; line-height: 1.45; }
-      .contact-cta { margin-top: 1.8rem; }
 
       /* ---------- footer ---------- */
       footer.site {
@@ -310,30 +381,49 @@
     </style>
   </head>
   <body>
-    <!-- ===== PAGE 1 · the portrait welcome card is the entrance ===== -->
-    <section class="landing" id="top">
+    <!-- ===== PAGE 1 · welcome card + «استكشف» + category numbers 1 · 2 · 3 ===== -->
+    <section class="landing" id="view-home">
       <h1 class="visually-hidden">لمسة | LAMSA EVENTS — لماذا لمسة؟ لأن الجمال لا يحتاج إلى الكثير، بل يحتاج إلى لمسة واحدة صادقة. لمسة واحدة تكفي لتصنع ذكرى العمر.</h1>
-      <div class="landing-fill" aria-hidden="true"></div>
-      <div class="landing-card" aria-hidden="true"></div>
-      <div class="landing-cta">
-        <a class="explore-btn" href="#services">
+      <div class="landing-stage">
+        <div class="landing-fill" aria-hidden="true"></div>
+        <div class="landing-card" aria-hidden="true"></div>
+      </div>
+      <div class="landing-controls">
+        <button class="explore-btn" id="explore-btn" type="button">
           استكشف
           <span class="en" lang="en">Explore</span>
-        </a>
+        </button>
+        <p class="choose-label">اختاروا تصنيفاً<span class="en" lang="en">Choose a category</span></p>
+        <!-- Category numbers. To add a category later: add one .cat-num link
+             here (and in each .cat-switch), plus one .cat-page section below. -->
+        <nav class="cat-numbers" id="home-numbers" aria-label="التصنيفات">
+          <a class="cat-num" href="#/1" aria-label="التصنيف 1: ديكور المناسبات والأعراس">
+            <span class="num" dir="ltr">1</span>
+            <span class="cat-name">ديكور المناسبات والأعراس</span>
+            <span class="en" lang="en">Event &amp; Wedding Decoration</span>
+          </a>
+          <a class="cat-num" href="#/2" aria-label="التصنيف 2: أركان الترحيب والتصوير">
+            <span class="num" dir="ltr">2</span>
+            <span class="cat-name">أركان الترحيب والتصوير</span>
+            <span class="en" lang="en">Welcome &amp; Photo Corners</span>
+          </a>
+          <a class="cat-num" href="#/3" aria-label="التصنيف 3: إكسسوارات العروس">
+            <span class="num" dir="ltr">3</span>
+            <span class="cat-name">إكسسوارات العروس</span>
+            <span class="en" lang="en">Bridal Accessories</span>
+          </a>
+        </nav>
       </div>
     </section>
 
-    <!-- ===== one page: header, services, closing line & contact ===== -->
+    <!-- ===== CATEGORY PAGES · one page per number, shown on its own ===== -->
+    <div id="view-cat" hidden>
       <header class="site">
         <div class="wrap header-in">
-          <button class="wordmark" id="home-btn" type="button" aria-label="لمسة — LAMSA EVENTS — العودة إلى الدخلة">
+          <a class="wordmark" href="#/" aria-label="لمسة — LAMSA EVENTS — العودة إلى الصفحة الأولى">
             <span class="wm-ar">لمسة</span>
             <span class="wm-lat" dir="ltr">LAMSA EVENTS</span>
-          </button>
-          <nav class="main" aria-label="التنقل">
-            <a href="#services">خدماتنا</a>
-            <a href="#contact">تواصل معنا</a>
-          </nav>
+          </a>
           <div class="header-actions">
             <a class="icon-link" href="https://www.instagram.com/najblooms" target="_blank" rel="noopener" aria-label="Instagram — @najblooms">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
@@ -343,24 +433,21 @@
       </header>
 
       <main>
-        <section class="block" id="services">
+        <!-- ===== Category 1 · Event & wedding decoration ===== -->
+        <section class="cat-page" id="cat-1" data-title="ديكور المناسبات والأعراس" hidden>
           <div class="wrap">
-            <div class="sec-head">
-              <div class="sec-flourish" aria-hidden="true"><svg viewBox="0 0 132 24" width="132" height="24" fill="none" aria-hidden="true"><path d="M66 3 L68.6 9.4 L75 12 L68.6 14.6 L66 21 L63.4 14.6 L57 12 L63.4 9.4 Z" fill="#a87f3f"/><circle cx="66" cy="12" r="1.8" fill="#7a4a21"/><path d="M40 6 L46 12 L40 18 L34 12 Z" stroke="#5c6238"/><path d="M92 6 L98 12 L92 18 L86 12 Z" stroke="#5c6238"/><path d="M14 8.5 L17.5 12 L14 15.5 L10.5 12 Z" fill="#c46a3a"/><path d="M118 8.5 L121.5 12 L118 15.5 L114.5 12 Z" fill="#c46a3a"/><path d="M0 12 H6 M126 12 H132" stroke="#a87f3f"/></svg></div>
-              <h2>خدماتنا</h2>
-              <span class="en" lang="en">Our Services</span>
+            <div class="back-row">
+              <a class="back-link" href="#/">→ الرجوع إلى الصفحة الأولى <span class="en" lang="en">Back to the first page</span></a>
             </div>
-
-          <!-- Service 1 · Event & wedding decoration -->
-          <section class="svc" id="svc-decor">
-            <div class="svc-head">
+            <div class="cat-head">
               <div class="sec-flourish" aria-hidden="true"><svg viewBox="0 0 132 24" width="132" height="24" fill="none" aria-hidden="true"><path d="M66 3 L68.6 9.4 L75 12 L68.6 14.6 L66 21 L63.4 14.6 L57 12 L63.4 9.4 Z" fill="#a87f3f"/><circle cx="66" cy="12" r="1.8" fill="#7a4a21"/><path d="M40 6 L46 12 L40 18 L34 12 Z" stroke="#5c6238"/><path d="M92 6 L98 12 L92 18 L86 12 Z" stroke="#5c6238"/><path d="M14 8.5 L17.5 12 L14 15.5 L10.5 12 Z" fill="#c46a3a"/><path d="M118 8.5 L121.5 12 L118 15.5 L114.5 12 Z" fill="#c46a3a"/><path d="M0 12 H6 M126 12 H132" stroke="#a87f3f"/></svg></div>
-              <h3>ديكور المناسبات والأعراس</h3>
+              <p class="cat-kicker" dir="ltr">1</p>
+              <h2 tabindex="-1">ديكور المناسبات والأعراس</h2>
               <span class="en" lang="en">Event &amp; Wedding Decoration</span>
-              <p class="svc-lead">ديكور راقٍ مصمم خصيصاً لمناسبتكم، يجمع بين الألوان الهادئة واللمسات المغربية الأصيلة.</p>
+              <p class="cat-lead">ديكور راقٍ مصمم خصيصاً لمناسبتكم، يجمع بين الألوان الهادئة واللمسات المغربية الأصيلة.</p>
               <span class="en" lang="en">Elegant decoration designed especially for your occasion, combining calm colours with authentic Moroccan touches.</span>
             </div>
-            <div class="cat-grid">
+            <div class="item-grid">
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
                   <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M2.5 21h19"/><path d="M12 3v3M9.5 8.5h5"/></svg></span>
@@ -370,54 +457,84 @@
                   <span class="en" lang="en">Custom-made decoration, tailored to your taste</span>
                   <p>تصاميم راقية ومخصصة على حسب ذوقك، لاستقبال يليق بكم.</p>
                   <span class="en" lang="en">Elegant, custom-made designs tailored to your taste — for a welcome worthy of you.</span>
+                  <div class="g-price"><span class="price-pill">الثمن عند الطلب<span class="en" lang="en">Price on request</span></span></div>
                 </div>
               </article>
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
-                  <span class="g-diamond"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
+                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
                 </div>
                 <div class="g-body">
                   <h3>ألوان هادئة</h3>
                   <span class="en" lang="en">Calm colours</span>
                   <p>ديكور بألوان هادئة وراقية تناسب ذوقكم.</p>
                   <span class="en" lang="en">Decoration in calm, elegant colours that suit your taste.</span>
+                  <div class="g-price"><span class="price-pill">الثمن عند الطلب<span class="en" lang="en">Price on request</span></span></div>
                 </div>
               </article>
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
-                  <span class="g-diamond"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
+                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
                 </div>
                 <div class="g-body">
                   <h3>لمسات مغربية أصيلة</h3>
                   <span class="en" lang="en">Authentic Moroccan touches</span>
-                  <p>لمسات مغربية أصيلة حاضرة في تفاصيل الديكور.</p>
-                  <span class="en" lang="en">Authentic Moroccan touches present in every detail of the decoration.</span>
-                </div>
-              </article>
-              <article class="g-card">
-                <div class="g-media" aria-hidden="true">
-                  <span class="g-diamond"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
-                </div>
-                <div class="g-body">
-                  <h3>إحساس يبقى</h3>
-                  <span class="en" lang="en">A feeling that stays</span>
-                  <p>نحن لا نقدّم الديكور فقط، بل نقدّم إحساساً يبقى في القلب وفي الصور.</p>
-                  <span class="en" lang="en">We don't just offer decoration — we offer a feeling that stays in the heart and in the photos.</span>
+                  <p>لمسات مغربية أصيلة حاضرة في تفاصيل الديكور، وإحساس يبقى في القلب وفي الصور.</p>
+                  <span class="en" lang="en">Authentic Moroccan touches in every detail — a feeling that stays in the heart and in the photos.</span>
+                  <div class="g-price"><span class="price-pill">الثمن عند الطلب<span class="en" lang="en">Price on request</span></span></div>
                 </div>
               </article>
             </div>
-          </section>
+            <!-- WhatsApp is the only messaging channel. The number is still to be
+                 added: when it arrives, turn this button into a link to
+                 https://wa.me/<number>. No placeholder number meanwhile. -->
+            <div class="wa-wrap">
+              <span class="wa-btn">
+                <span class="wa-line">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1.2 4.3c.8 1.4 1.2 3 1.2 4.7z"/><path d="M8.8 10.2c.3 2.3 3.7 5.7 6 6l1.7-1.7 2.8 1.4c-.3 1.7-1 2.1-2.6 1.9C10.6 17.1 6.9 13.4 6.2 7.3 6 5.7 6.4 5 8.1 4.7l1.4 2.8z" opacity=".7"/></svg>
+                  تواصل عبر واتساب
+                </span>
+                <span class="en" lang="en">Chat on WhatsApp</span>
+              </span>
+            </div>
+            <div class="cat-switch">
+              <p class="choose-label">تصنيفات أخرى<span class="en" lang="en">Other categories</span></p>
+              <nav class="cat-numbers" aria-label="التصنيفات">
+                <a class="cat-num" href="#/1" aria-current="page" aria-label="التصنيف 1: ديكور المناسبات والأعراس">
+                  <span class="num" dir="ltr">1</span>
+                  <span class="cat-name">ديكور المناسبات والأعراس</span>
+                  <span class="en" lang="en">Event &amp; Wedding Decoration</span>
+                </a>
+                <a class="cat-num" href="#/2" aria-label="التصنيف 2: أركان الترحيب والتصوير">
+                  <span class="num" dir="ltr">2</span>
+                  <span class="cat-name">أركان الترحيب والتصوير</span>
+                  <span class="en" lang="en">Welcome &amp; Photo Corners</span>
+                </a>
+                <a class="cat-num" href="#/3" aria-label="التصنيف 3: إكسسوارات العروس">
+                  <span class="num" dir="ltr">3</span>
+                  <span class="cat-name">إكسسوارات العروس</span>
+                  <span class="en" lang="en">Bridal Accessories</span>
+                </a>
+              </nav>
+            </div>
+          </div>
+        </section>
 
-          <!-- Service 2 · Welcome & photo corners -->
-          <section class="svc" id="svc-corners">
-            <div class="svc-head">
+        <!-- ===== Category 2 · Welcome & photo corners ===== -->
+        <section class="cat-page" id="cat-2" data-title="أركان الترحيب والتصوير" hidden>
+          <div class="wrap">
+            <div class="back-row">
+              <a class="back-link" href="#/">→ الرجوع إلى الصفحة الأولى <span class="en" lang="en">Back to the first page</span></a>
+            </div>
+            <div class="cat-head">
               <div class="sec-flourish" aria-hidden="true"><svg viewBox="0 0 132 24" width="132" height="24" fill="none" aria-hidden="true"><path d="M66 3 L68.6 9.4 L75 12 L68.6 14.6 L66 21 L63.4 14.6 L57 12 L63.4 9.4 Z" fill="#a87f3f"/><circle cx="66" cy="12" r="1.8" fill="#7a4a21"/><path d="M40 6 L46 12 L40 18 L34 12 Z" stroke="#5c6238"/><path d="M92 6 L98 12 L92 18 L86 12 Z" stroke="#5c6238"/><path d="M14 8.5 L17.5 12 L14 15.5 L10.5 12 Z" fill="#c46a3a"/><path d="M118 8.5 L121.5 12 L118 15.5 L114.5 12 Z" fill="#c46a3a"/><path d="M0 12 H6 M126 12 H132" stroke="#a87f3f"/></svg></div>
-              <h3>أركان الترحيب والتصوير</h3>
+              <p class="cat-kicker" dir="ltr">2</p>
+              <h2 tabindex="-1">أركان الترحيب والتصوير</h2>
               <span class="en" lang="en">Welcome &amp; Photo Corners</span>
-              <p class="svc-lead">أركان أنيقة لاستقبال ضيوفكم وتوثيق أجمل لحظاتكم بالصور.</p>
+              <p class="cat-lead">أركان أنيقة لاستقبال ضيوفكم وتوثيق أجمل لحظاتكم بالصور.</p>
               <span class="en" lang="en">Elegant corners to welcome your guests and capture your most beautiful moments in photos.</span>
             </div>
-            <div class="cat-grid">
+            <div class="item-grid">
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
                   <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></span>
@@ -427,54 +544,81 @@
                   <span class="en" lang="en">A corner made for your guests</span>
                   <p>ركن خاص باستقبال ضيوفك وتوثيق أجمل لحظاتك.</p>
                   <span class="en" lang="en">A special corner to welcome your guests and capture your most beautiful moments.</span>
+                  <div class="g-price"><span class="price-pill">الثمن عند الطلب<span class="en" lang="en">Price on request</span></span></div>
                 </div>
               </article>
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
-                  <span class="g-diamond"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
+                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
                 </div>
                 <div class="g-body">
                   <h3>استقبال الضيوف</h3>
                   <span class="en" lang="en">Welcoming your guests</span>
                   <p>استقبال يليق بضيوفك منذ اللحظة الأولى.</p>
                   <span class="en" lang="en">A welcome worthy of your guests, from the very first moment.</span>
+                  <div class="g-price"><span class="price-pill">الثمن عند الطلب<span class="en" lang="en">Price on request</span></span></div>
                 </div>
               </article>
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
-                  <span class="g-diamond"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
+                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
                 </div>
                 <div class="g-body">
                   <h3>توثيق أجمل اللحظات</h3>
                   <span class="en" lang="en">Capturing your best moments</span>
-                  <p>ركن مصمم لتوثيق أجمل لحظاتك بالصور.</p>
-                  <span class="en" lang="en">A corner designed to capture your most beautiful moments in photos.</span>
-                </div>
-              </article>
-              <article class="g-card">
-                <div class="g-media" aria-hidden="true">
-                  <span class="g-diamond"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
-                </div>
-                <div class="g-body">
-                  <h3>تصميم يبقى في الذاكرة</h3>
-                  <span class="en" lang="en">A design that lives on in memory</span>
-                  <p>بتصميم يليق بك ويبقى في الذاكرة.</p>
-                  <span class="en" lang="en">In a design worthy of you, that lives on in memory.</span>
+                  <p>ركن مصمم لتوثيق أجمل لحظاتك بالصور، بتصميم يليق بك ويبقى في الذاكرة.</p>
+                  <span class="en" lang="en">A corner designed to capture your most beautiful moments in photos, in a design that lives on in memory.</span>
+                  <div class="g-price"><span class="price-pill">الثمن عند الطلب<span class="en" lang="en">Price on request</span></span></div>
                 </div>
               </article>
             </div>
-          </section>
+            <div class="wa-wrap">
+              <span class="wa-btn">
+                <span class="wa-line">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1.2 4.3c.8 1.4 1.2 3 1.2 4.7z"/><path d="M8.8 10.2c.3 2.3 3.7 5.7 6 6l1.7-1.7 2.8 1.4c-.3 1.7-1 2.1-2.6 1.9C10.6 17.1 6.9 13.4 6.2 7.3 6 5.7 6.4 5 8.1 4.7l1.4 2.8z" opacity=".7"/></svg>
+                  تواصل عبر واتساب
+                </span>
+                <span class="en" lang="en">Chat on WhatsApp</span>
+              </span>
+            </div>
+            <div class="cat-switch">
+              <p class="choose-label">تصنيفات أخرى<span class="en" lang="en">Other categories</span></p>
+              <nav class="cat-numbers" aria-label="التصنيفات">
+                <a class="cat-num" href="#/1" aria-label="التصنيف 1: ديكور المناسبات والأعراس">
+                  <span class="num" dir="ltr">1</span>
+                  <span class="cat-name">ديكور المناسبات والأعراس</span>
+                  <span class="en" lang="en">Event &amp; Wedding Decoration</span>
+                </a>
+                <a class="cat-num" href="#/2" aria-current="page" aria-label="التصنيف 2: أركان الترحيب والتصوير">
+                  <span class="num" dir="ltr">2</span>
+                  <span class="cat-name">أركان الترحيب والتصوير</span>
+                  <span class="en" lang="en">Welcome &amp; Photo Corners</span>
+                </a>
+                <a class="cat-num" href="#/3" aria-label="التصنيف 3: إكسسوارات العروس">
+                  <span class="num" dir="ltr">3</span>
+                  <span class="cat-name">إكسسوارات العروس</span>
+                  <span class="en" lang="en">Bridal Accessories</span>
+                </a>
+              </nav>
+            </div>
+          </div>
+        </section>
 
-          <!-- Service 3 · Bridal accessories -->
-          <section class="svc" id="svc-bridal">
-            <div class="svc-head">
+        <!-- ===== Category 3 · Bridal accessories ===== -->
+        <section class="cat-page" id="cat-3" data-title="إكسسوارات العروس" hidden>
+          <div class="wrap">
+            <div class="back-row">
+              <a class="back-link" href="#/">→ الرجوع إلى الصفحة الأولى <span class="en" lang="en">Back to the first page</span></a>
+            </div>
+            <div class="cat-head">
               <div class="sec-flourish" aria-hidden="true"><svg viewBox="0 0 132 24" width="132" height="24" fill="none" aria-hidden="true"><path d="M66 3 L68.6 9.4 L75 12 L68.6 14.6 L66 21 L63.4 14.6 L57 12 L63.4 9.4 Z" fill="#a87f3f"/><circle cx="66" cy="12" r="1.8" fill="#7a4a21"/><path d="M40 6 L46 12 L40 18 L34 12 Z" stroke="#5c6238"/><path d="M92 6 L98 12 L92 18 L86 12 Z" stroke="#5c6238"/><path d="M14 8.5 L17.5 12 L14 15.5 L10.5 12 Z" fill="#c46a3a"/><path d="M118 8.5 L121.5 12 L118 15.5 L114.5 12 Z" fill="#c46a3a"/><path d="M0 12 H6 M126 12 H132" stroke="#a87f3f"/></svg></div>
-              <h3>إكسسوارات العروس</h3>
+              <p class="cat-kicker" dir="ltr">3</p>
+              <h2 tabindex="-1">إكسسوارات العروس</h2>
               <span class="en" lang="en">Bridal Accessories</span>
-              <p class="svc-lead">تيجان وأطقم مختارة بعناية، لتكتمل إطلالة العروس بأناقة لا تُنسى.</p>
+              <p class="cat-lead">تيجان وأطقم مختارة بعناية، لتكتمل إطلالة العروس بأناقة لا تُنسى.</p>
               <span class="en" lang="en">Crowns and sets chosen with care, to complete the bride's look with unforgettable elegance.</span>
             </div>
-            <div class="cat-grid">
+            <div class="item-grid">
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
                   <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3.5 17.5L2 7l5.2 3.6L12 4.5l4.8 6.1L22 7l-1.5 10.5z"/><path d="M4 20.5h16"/></svg></span>
@@ -484,43 +628,63 @@
                   <span class="en" lang="en">A carefully chosen selection</span>
                   <p>تشكيلة مختارة بعناية من التيجان والأطقم، لتكتمل إطلالتك بأناقة لا تُنسى.</p>
                   <span class="en" lang="en">A carefully chosen selection of crowns and sets, to complete your look with unforgettable elegance.</span>
+                  <div class="g-price"><span class="price-pill">الثمن عند الطلب<span class="en" lang="en">Price on request</span></span></div>
                 </div>
               </article>
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
-                  <span class="g-diamond"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
+                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
                 </div>
                 <div class="g-body">
                   <h3>التيجان</h3>
                   <span class="en" lang="en">Crowns</span>
                   <p>تيجان مختارة بعناية لتليق بإطلالة العروس.</p>
                   <span class="en" lang="en">Crowns chosen with care, worthy of the bride's look.</span>
+                  <div class="g-price"><span class="price-pill">الثمن عند الطلب<span class="en" lang="en">Price on request</span></span></div>
                 </div>
               </article>
               <article class="g-card">
                 <div class="g-media" aria-hidden="true">
-                  <span class="g-diamond"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
+                  <span class="g-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
                 </div>
                 <div class="g-body">
                   <h3>الأطقم</h3>
                   <span class="en" lang="en">Sets</span>
-                  <p>أطقم متناسقة لتكتمل إطلالتك.</p>
-                  <span class="en" lang="en">Matching sets to complete your look.</span>
-                </div>
-              </article>
-              <article class="g-card">
-                <div class="g-media" aria-hidden="true">
-                  <span class="g-diamond"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></svg></span>
-                </div>
-                <div class="g-body">
-                  <h3>أناقة لا تُنسى</h3>
-                  <span class="en" lang="en">Unforgettable elegance</span>
-                  <p>إكسسوارات تكمل إطلالتك بأناقة لا تُنسى.</p>
-                  <span class="en" lang="en">Accessories that complete your look with unforgettable elegance.</span>
+                  <p>أطقم متناسقة لتكتمل إطلالتك بأناقة لا تُنسى.</p>
+                  <span class="en" lang="en">Matching sets to complete your look with unforgettable elegance.</span>
+                  <div class="g-price"><span class="price-pill">الثمن عند الطلب<span class="en" lang="en">Price on request</span></span></div>
                 </div>
               </article>
             </div>
-          </section>
+            <div class="wa-wrap">
+              <span class="wa-btn">
+                <span class="wa-line">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1.2 4.3c.8 1.4 1.2 3 1.2 4.7z"/><path d="M8.8 10.2c.3 2.3 3.7 5.7 6 6l1.7-1.7 2.8 1.4c-.3 1.7-1 2.1-2.6 1.9C10.6 17.1 6.9 13.4 6.2 7.3 6 5.7 6.4 5 8.1 4.7l1.4 2.8z" opacity=".7"/></svg>
+                  تواصل عبر واتساب
+                </span>
+                <span class="en" lang="en">Chat on WhatsApp</span>
+              </span>
+            </div>
+            <div class="cat-switch">
+              <p class="choose-label">تصنيفات أخرى<span class="en" lang="en">Other categories</span></p>
+              <nav class="cat-numbers" aria-label="التصنيفات">
+                <a class="cat-num" href="#/1" aria-label="التصنيف 1: ديكور المناسبات والأعراس">
+                  <span class="num" dir="ltr">1</span>
+                  <span class="cat-name">ديكور المناسبات والأعراس</span>
+                  <span class="en" lang="en">Event &amp; Wedding Decoration</span>
+                </a>
+                <a class="cat-num" href="#/2" aria-label="التصنيف 2: أركان الترحيب والتصوير">
+                  <span class="num" dir="ltr">2</span>
+                  <span class="cat-name">أركان الترحيب والتصوير</span>
+                  <span class="en" lang="en">Welcome &amp; Photo Corners</span>
+                </a>
+                <a class="cat-num" href="#/3" aria-current="page" aria-label="التصنيف 3: إكسسوارات العروس">
+                  <span class="num" dir="ltr">3</span>
+                  <span class="cat-name">إكسسوارات العروس</span>
+                  <span class="en" lang="en">Bridal Accessories</span>
+                </a>
+              </nav>
+            </div>
           </div>
         </section>
 
@@ -535,51 +699,64 @@
             </p>
           </div>
         </section>
-
-        <!-- ===== CONTACT ===== -->
-        <section class="block contact" id="contact">
-          <div class="wrap contact-in">
-            <h2>تواصل معنا</h2>
-            <span class="en" lang="en">Contact Us</span>
-            <p class="lead">للاستفسار عن مناسبتكم أو حجز تاريخكم، راسلونا مباشرة على واتساب — وغادي نعاونوكم خطوة بخطوة حتى تصبح مناسبتكم ذكرى لا تُنسى.</p>
-            <span class="en" lang="en">For questions about your event or to book your date, message us directly on WhatsApp — we will guide you step by step until your occasion becomes an unforgettable memory.</span>
-            <!-- WhatsApp is the only messaging channel. The number is still to be
-                 added: when it arrives, turn the row and the button below into
-                 links to https://wa.me/<number>. No placeholder number meanwhile. -->
-            <div class="contact-rows">
-              <div class="contact-row">
-                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 3l-1.2 4.3c.8 1.4 1.2 3 1.2 4.7z"/><path d="M8.8 10.2c.3 2.3 3.7 5.7 6 6l1.7-1.7 2.8 1.4c-.3 1.7-1 2.1-2.6 1.9C10.6 17.1 6.9 13.4 6.2 7.3 6 5.7 6.4 5 8.1 4.7l1.4 2.8z" opacity=".7"/></svg></span>
-                <span><b>WhatsApp</b><small>التواصل عبر الواتساب</small><small class="en" lang="en">Chat with us on WhatsApp</small></span>
-              </div>
-            </div>
-            <div class="contact-cta">
-              <span class="btn btn-accent">
-                استفسروا عن مناسبتكم فالواتساب
-                <span class="en" lang="en">Ask about your event on WhatsApp</span>
-              </span>
-            </div>
-          </div>
-        </section>
       </main>
 
       <div class="tarz-band" aria-hidden="true"></div>
 
       <footer class="site">
         <div class="wrap">
-          <span class="wordmark">
+          <a class="wordmark" href="#/" aria-label="لمسة — LAMSA EVENTS — العودة إلى الصفحة الأولى">
             <span class="wm-ar">لمسة</span>
             <span class="wm-lat" dir="ltr">LAMSA EVENTS</span>
-          </span>
+          </a>
           <p class="foot-line">لمسة واحدة ... تكفي لتصنع ذكرى العمر.</p>
           <span class="en" lang="en">One touch is enough to create a lifetime memory.</span>
         </div>
       </footer>
+    </div>
 
     <script>
       (function () {
-        var homeBtn = document.getElementById('home-btn');
-        homeBtn.addEventListener('click', function () {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+        var homeView = document.getElementById('view-home');
+        var catView = document.getElementById('view-cat');
+        var pages = {};
+        var pageEls = document.querySelectorAll('.cat-page');
+        for (var i = 0; i < pageEls.length; i++) {
+          pages[pageEls[i].id.replace('cat-', '')] = pageEls[i];
+        }
+        var homeTitle = document.title;
+
+        function route() {
+          var hash = window.location.hash || '#/';
+          var match = hash.match(/^#\/(\d+)$/);
+          var page = match ? pages[match[1]] : null;
+          if (page) {
+            homeView.hidden = true;
+            catView.hidden = false;
+            for (var key in pages) pages[key].hidden = pages[key] !== page;
+            document.title = page.getAttribute('data-title') + ' | لمسة LAMSA EVENTS';
+            window.scrollTo(0, 0);
+            var heading = page.querySelector('h2');
+            if (heading) heading.focus({ preventScroll: true });
+          } else {
+            catView.hidden = true;
+            homeView.hidden = false;
+            document.title = homeTitle;
+            window.scrollTo(0, 0);
+          }
+        }
+        window.addEventListener('hashchange', route);
+        route();
+
+        /* «استكشف» leads the eye to the category numbers right under it */
+        var exploreBtn = document.getElementById('explore-btn');
+        var numbers = document.getElementById('home-numbers');
+        exploreBtn.addEventListener('click', function () {
+          numbers.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          numbers.classList.remove('pulse');
+          void numbers.offsetWidth;
+          numbers.classList.add('pulse');
+          window.setTimeout(function () { numbers.classList.remove('pulse'); }, 1600);
         });
       })();
     </script>
